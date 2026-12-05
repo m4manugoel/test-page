@@ -3,20 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test Page</title>
+<title>The Aravali Lake Resort — A lakeside retreat in the Aravalli hills</title>
+<meta name="description" content="The Aravali Lake Resort: lakeside rooms, sunset views over the Aravalli hills, and quiet days by the water. Book your stay online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1rem; color: #222; }
-  h1 { margin-bottom: .25rem; }
-  .muted { color: #666; }
-  .btn { display: inline-block; margin-top: 1rem; padding: .75rem 1.5rem; background: #1a56db; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
-  .btn:hover { background: #1e40af; }
+  :root {
+    --ink: #1f2a2e;
+    --muted: #5b676b;
+    --sand: #f6f1e8;
+    --stone: #e9e1d3;
+    --lake: #1f5f6b;
+    --lake-dark: #154650;
+    --gold: #c08a3e;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "DM Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--sand); line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Header */
+  header { position: fixed; inset: 0 0 auto 0; z-index: 10; transition: background .3s, box-shadow .3s; }
+  header.scrolled { background: rgba(246,241,232,.96); box-shadow: 0 1px 12px rgba(0,0,0,.08); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; text-decoration: none; color: #fff; letter-spacing: .02em; }
+  header.scrolled .brand { color: var(--lake-dark); }
+  .links { display: flex; gap: 1.75rem; align-items: center; }
+  .links a { text-decoration: none; color: #fff; font-size: .95rem; }
+  header.scrolled .links a { color: var(--ink); }
+  .btn { display: inline-block; padding: .8rem 1.6rem; background: var(--gold); color: #fff !important; text-decoration: none; border-radius: 999px; font-weight: 600; letter-spacing: .02em; transition: background .2s, transform .2s; }
+  .btn:hover { background: #a8762f; transform: translateY(-1px); }
+  .btn.small { padding: .55rem 1.2rem; font-size: .9rem; }
+  .btn.ghost { background: transparent; border: 1.5px solid #fff; }
+  .btn.ghost:hover { background: rgba(255,255,255,.12); }
+  @media (max-width: 760px) { .links a:not(.btn) { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; color: #fff; overflow: hidden; background: #2b4a55; }
+  .hero svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.05) 40%, rgba(0,0,0,.35)); }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 72px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .25em; font-size: .8rem; opacity: .9; }
+  .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.05; margin: .6rem 0 1rem; }
+  .hero p.lead { font-size: 1.15rem; max-width: 34rem; opacity: .95; margin: 0 0 2rem; }
+  .hero .ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* Sections */
+  section { padding: 6rem 0; }
+  .section-head { text-align: center; max-width: 40rem; margin: 0 auto 3.5rem; }
+  .section-head .eyebrow { color: var(--gold); }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.15; margin: .5rem 0 1rem; color: var(--lake-dark); }
+  .section-head p { color: var(--muted); margin: 0; }
+
+  .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; }
+  .about p { color: var(--muted); }
+  .art { border-radius: 18px; overflow: hidden; aspect-ratio: 4/5; box-shadow: 0 20px 50px rgba(31,42,46,.18); }
+  .art svg { width: 100%; height: 100%; display: block; }
+  .stats { display: flex; gap: 2.5rem; margin-top: 2rem; }
+  .stats strong { display: block; font-family: var(--serif); font-size: 2.2rem; color: var(--lake); line-height: 1; }
+  .stats span { font-size: .85rem; color: var(--muted); }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 2.5rem; } .art { aspect-ratio: 16/10; } }
+
+  .rooms { background: #fff; }
+  .room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+  .room { background: var(--sand); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+  .room:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(31,42,46,.12); }
+  .room .pic { aspect-ratio: 4/3; }
+  .room .pic svg { width: 100%; height: 100%; display: block; }
+  .room .body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+  .room h3 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 .4rem; color: var(--lake-dark); }
+  .room p { color: var(--muted); margin: 0 0 1rem; font-size: .95rem; }
+  .room ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .room li { font-size: .8rem; background: var(--stone); padding: .3rem .7rem; border-radius: 999px; }
+  .room .btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 900px) { .room-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+
+  .amenities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .amenity { background: #fff; border-radius: 14px; padding: 1.75rem 1.5rem; text-align: center; }
+  .amenity .icon { width: 52px; height: 52px; margin: 0 auto 1rem; border-radius: 50%; background: var(--stone); display: grid; place-items: center; color: var(--lake); }
+  .amenity h4 { margin: 0 0 .35rem; font-size: 1.05rem; }
+  .amenity p { margin: 0; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 900px) { .amenities { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .amenities { grid-template-columns: 1fr; } }
+
+  .quote { background: var(--lake-dark); color: #fff; text-align: center; }
+  .quote blockquote { font-family: var(--serif); font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-style: italic; max-width: 46rem; margin: 0 auto 1rem; line-height: 1.35; }
+  .quote cite { font-style: normal; opacity: .75; letter-spacing: .1em; font-size: .85rem; text-transform: uppercase; }
+
+  .cta { text-align: center; background: linear-gradient(135deg, var(--lake) 0%, var(--lake-dark) 100%); color: #fff; border-radius: 24px; padding: 4rem 2rem; }
+  .cta h2 { color: #fff; }
+  .cta p { opacity: .9; max-width: 32rem; margin: 0 auto 2rem; }
+
+  footer { padding: 3rem 0; color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; border-top: 1px solid var(--stone); padding-top: 2rem; }
+  .foot .brand { color: var(--lake-dark); font-size: 1.3rem; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-  <h1>Hello from GitHub Pages 👋</h1>
-  <p class="muted">This is a test page hosted at m4manugoel.github.io/test-page.</p>
-  <p>Loaded at: <span id="t"></span></p>
-  <a class="btn" href="https://booking.manugoel.in">Book rooms</a>
-  <script>document.getElementById('t').textContent = new Date().toString();</script>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#">The Aravali Lake Resort</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Experiences</a>
+      <a class="btn small" href="https://booking.manugoel.in">Book rooms</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="Welcome">
+  <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2d4f63"/>
+        <stop offset=".45" stop-color="#d98c5f"/>
+        <stop offset=".62" stop-color="#f3c17a"/>
+      </linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e2a467"/>
+        <stop offset=".35" stop-color="#6f7f7e"/>
+        <stop offset="1" stop-color="#1d3e48"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <circle cx="1020" cy="520" r="70" fill="#fbe0a8" opacity=".9"/>
+    <path d="M0 470 L140 400 L260 450 L400 360 L560 440 L700 380 L860 455 L1000 395 L1160 460 L1300 410 L1440 450 L1440 600 L0 600Z" fill="#7b5a63" opacity=".55"/>
+    <path d="M0 520 L180 450 L330 505 L470 440 L640 510 L800 455 L960 520 L1120 470 L1280 525 L1440 480 L1440 600 L0 600Z" fill="#4e3c4b" opacity=".8"/>
+    <rect y="590" width="1440" height="310" fill="url(#water)"/>
+    <ellipse cx="1020" cy="640" rx="90" ry="8" fill="#fbe0a8" opacity=".5"/>
+    <ellipse cx="1020" cy="675" rx="60" ry="5" fill="#fbe0a8" opacity=".35"/>
+    <ellipse cx="1020" cy="705" rx="35" ry="3" fill="#fbe0a8" opacity=".25"/>
+    <path d="M120 600 h260 v-60 h-20 v-40 l-40 -30 l-40 30 v40 h-30 v-30 l-30 -24 l-30 24 v30 h-30 v-40 l-20 -16 l-20 16 v40 h-20Z" fill="#2e2630" opacity=".85"/>
+    <path d="M0 600 h1440 v6 h-1440Z" fill="#2e2630" opacity=".5"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Lakeside · Aravalli Hills · Rajasthan</div>
+    <h1>The Aravali<br>Lake Resort</h1>
+    <p class="lead">Wake to still water and ancient hills. A quiet lakeside retreat with sunlit rooms, slow mornings and evenings that end in gold.</p>
+    <div class="ctas">
+      <a class="btn" href="https://booking.manugoel.in">Book rooms</a>
+      <a class="btn ghost" href="#rooms">Explore rooms</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="eyebrow" style="color:var(--gold)">Our story</div>
+      <h2>Where the hills meet the water</h2>
+      <p>Set on the edge of a lake in the oldest mountain range in India, The Aravali Lake Resort is built for unhurried days. Courtyards open to the breeze, terraces face the sunset, and every path leads back to the water.</p>
+      <p>Whether you come for a weekend away, a family holiday or a celebration, our team looks after the details so you can simply arrive and slow down.</p>
+      <div class="stats">
+        <div><strong>Lake</strong><span>views from every terrace</span></div>
+        <div><strong>24×7</strong><span>front desk &amp; room service</span></div>
+      </div>
+    </div>
+    <div class="art reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="500" fill="#e9e1d3"/>
+        <rect x="0" y="0" width="400" height="300" fill="#f3d9b1"/>
+        <circle cx="290" cy="120" r="40" fill="#f7c27a"/>
+        <path d="M0 230 L90 180 L170 220 L260 165 L400 225 L400 300 L0 300Z" fill="#9b7a6e"/>
+        <rect y="300" width="400" height="200" fill="#5d8a8f"/>
+        <path d="M40 300 h320 v-70 h-30 v-35 a30 30 0 0 0 -60 0 v35 h-40 v-55 a40 40 0 0 0 -80 0 v55 h-40 v-35 a30 30 0 0 0 -60 0 v35 h-10Z" fill="#c9a27a"/>
+        <g fill="#7d5d48"><rect x="95" y="250" width="16" height="28" rx="8"/><rect x="190" y="235" width="20" height="40" rx="10"/><rect x="290" y="250" width="16" height="28" rx="8"/></g>
+        <rect x="40" y="300" width="320" height="10" fill="#a9845f"/>
+        <g fill="#fff" opacity=".35"><rect x="80" y="350" width="240" height="3" rx="2"/><rect x="120" y="380" width="160" height="3" rx="2"/><rect x="150" y="410" width="100" height="3" rx="2"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="rooms" class="rooms">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Stay with us</div>
+      <h2>Rooms &amp; suites</h2>
+      <p>Thoughtfully furnished spaces in warm stone and soft linen, each with its own view of the lake or the gardens.</p>
+    </div>
+    <div class="room-grid">
+      <article class="room reveal">
+        <div class="pic" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#efe4d2"/><rect x="250" y="40" width="110" height="130" fill="#9ec3c4"/><rect x="250" y="40" width="110" height="130" fill="none" stroke="#c9a27a" stroke-width="8"/><rect x="40" y="170" width="220" height="70" rx="8" fill="#fff"/><rect x="40" y="140" width="220" height="40" rx="8" fill="#c9a27a"/><rect x="60" y="150" width="60" height="25" rx="6" fill="#f6f1e8"/><rect x="180" y="150" width="60" height="25" rx="6" fill="#f6f1e8"/><rect y="240" width="400" height="60" fill="#d8c8ae"/></svg></div>
+        <div class="body">
+          <h3>Garden Room</h3>
+          <p>A calm room opening onto the resort's courtyard gardens. Ideal for couples and short stays.</p>
+          <ul><li>Garden view</li><li>Queen bed</li><li>Sleeps 2</li></ul>
+          <a class="btn small" href="https://booking.manugoel.in">Book rooms</a>
+        </div>
+      </article>
+      <article class="room reveal">
+        <div class="pic" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#e7dccb"/><rect x="30" y="30" width="340" height="120" fill="#f3c17a"/><path d="M30 120 L120 80 L200 110 L290 70 L370 105 L370 150 L30 150Z" fill="#7b5a63"/><rect x="30" y="130" width="340" height="20" fill="#5d8a8f"/><rect x="30" y="30" width="340" height="120" fill="none" stroke="#c9a27a" stroke-width="8"/><rect x="200" y="30" width="4" height="120" fill="#c9a27a"/><rect x="60" y="190" width="260" height="60" rx="8" fill="#fff"/><rect x="60" y="165" width="260" height="35" rx="8" fill="#1f5f6b"/><rect y="250" width="400" height="50" fill="#d0bea0"/></svg></div>
+        <div class="body">
+          <h3>Lake View Room</h3>
+          <p>Wide windows framing the water and the hills beyond. Watch the sun go down from your own seat.</p>
+          <ul><li>Lake view</li><li>King bed</li><li>Sleeps 2–3</li></ul>
+          <a class="btn small" href="https://booking.manugoel.in">Book rooms</a>
+        </div>
+      </article>
+      <article class="room reveal">
+        <div class="pic" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#ece2d0"/><path d="M40 40 h120 v110 h-120Z M240 40 h120 v110 h-120Z" fill="#9ec3c4"/><path d="M40 40 h120 v110 h-120Z M240 40 h120 v110 h-120Z" fill="none" stroke="#c9a27a" stroke-width="8"/><path d="M180 150 v-90 a20 20 0 0 1 40 0 v90Z" fill="#c9a27a"/><rect x="30" y="185" width="200" height="60" rx="8" fill="#fff"/><rect x="30" y="160" width="200" height="35" rx="8" fill="#8a5a44"/><rect x="260" y="200" width="110" height="45" rx="10" fill="#1f5f6b"/><rect y="245" width="400" height="55" fill="#d6c4a6"/></svg></div>
+        <div class="body">
+          <h3>Heritage Suite</h3>
+          <p>Our most spacious stay, with a separate sitting area, arched windows and a private terrace over the lake.</p>
+          <ul><li>Private terrace</li><li>Living area</li><li>Sleeps 4</li></ul>
+          <a class="btn small" href="https://booking.manugoel.in">Book rooms</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="amenities">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Experiences</div>
+      <h2>Slow days, well spent</h2>
+      <p>Everything you need for a restful stay, and a little more for when you feel like exploring.</p>
+    </div>
+    <div class="amenities">
+      <div class="amenity reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 13c2 0 2-1.5 4-1.5S8 13 10 13s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/></svg></div><h4>Lakeside terraces</h4><p>Sunrise tea and sunset views by the water.</p></div>
+      <div class="amenity reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg></div><h4>In-house restaurant</h4><p>Rajasthani and continental kitchens, served all day.</p></div>
+      <div class="amenity reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20l6-12 4 7 3-5 5 10Z"/><circle cx="17" cy="5" r="2"/></svg></div><h4>Hill walks</h4><p>Guided trails into the Aravalli countryside.</p></div>
+      <div class="amenity reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg></div><h4>Celebrations</h4><p>Intimate weddings, anniversaries and family gatherings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap reveal">
+    <blockquote>"The kind of place where the only plan is to watch the light change over the lake."</blockquote>
+    <cite>A guest's note</cite>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta reveal">
+      <div class="eyebrow">Plan your stay</div>
+      <h2>Your lakeside escape awaits</h2>
+      <p>Check live availability and the best rates when you book directly with us.</p>
+      <a class="btn" href="https://booking.manugoel.in">Book rooms</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brand">The Aravali Lake Resort</div>
+      <div>Aravalli Hills, Rajasthan, India</div>
+    </div>
+    <div>
+      <a href="https://booking.manugoel.in">Book rooms</a> ·
+      <a href="#rooms">Rooms</a> ·
+      <a href="#amenities">Experiences</a>
+      <div>© <span id="yr"></span> The Aravali Lake Resort</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
